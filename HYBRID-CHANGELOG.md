@@ -1674,7 +1674,7 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** none (no code changed).
 - **Evidence:** runs 1126-1710 (1 of 13) and the hybrid run behind 12 of 13, as recorded in HACKATHON.md.
 
-### HASH · 2026-11-28 21:40 · Try it: setting up Linux is a named step (documents only)
+### 78e0ccb · 2026-11-28 21:40 · Try it: setting up Linux is a named step (documents only)
 - **Why:** neither the README nor HACKATHON.md said that Python and Node need the Linux environment, and the release notes
   called it optional. The Python bug-fix result (12 of 13) and the demo's Python scene only work once Linux and Python are
   installed; without them the demo skips that scene. A judge following "Try it" could not have reproduced the Python result.
