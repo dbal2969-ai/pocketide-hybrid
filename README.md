@@ -65,6 +65,9 @@ Firebase AI Logic is in [`HybridAi.kt`](app/src/main/java/dev/pocketide/app/Hybr
 1. Install the judges' APK from **Releases** on an Android 8+ phone (a debug build, so allow installing from your browser).
 2. On the welcome screen choose **Hybrid AI: Gemini Nano + cloud (recommended)**. No account or key is needed.
 3. Ask for something, for example "Make a snake game in one HTML file", then open **Preview** to play it.
+4. **To run Python or Node, set up Linux once.** Tap ▶ Run and choose **Set up Linux** (or ⋮ → Tools & Linux). Android asks to install
+   the small PocketIDE Linux add-on (about 1 MB); then choose **Install the basics (Python, Node, Git)**, about 150 MB and a few
+   minutes on Wi-Fi. The Python bug-fix result and the demo's Python scene need this. Web pages, chat and offline answers do not.
 
 Gemini Nano needs a phone with Android AICore (recent Pixel and Galaxy S phones). Every other phone uses the cloud model
 automatically, and the app says which.

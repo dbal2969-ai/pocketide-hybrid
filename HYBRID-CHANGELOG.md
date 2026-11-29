@@ -1674,6 +1674,17 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** none (no code changed).
 - **Evidence:** runs 1126-1710 (1 of 13) and the hybrid run behind 12 of 13, as recorded in HACKATHON.md.
 
+### HASH · 2026-11-28 21:40 · Try it: setting up Linux is a named step (documents only)
+- **Why:** neither the README nor HACKATHON.md said that Python and Node need the Linux environment, and the release notes
+  called it optional. The Python bug-fix result (12 of 13) and the demo's Python scene only work once Linux and Python are
+  installed; without them the demo skips that scene. A judge following "Try it" could not have reproduced the Python result.
+- **Change:** no change to the app (still 1.5.222). Both "Try it" lists gain a step: Run → Set up Linux, accept the small Linux
+  add-on, then "Install the basics (Python, Node, Git)", with its size and what needs it.
+- **Files:** `README.md`, `HACKATHON.md`.
+- **Tests:** none (no code changed).
+- **Evidence:** the owner's screen recording of the Tools screen on 2026-11-28 (Alpine 3.24.2 installed, "Install the basics" and
+  "Install all (35, 2.7 GB)").
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.

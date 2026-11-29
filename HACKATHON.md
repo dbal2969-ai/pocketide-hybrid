@@ -24,8 +24,11 @@ cannot do, and every reply says which one answered.
    the app says which.
 3. Ask for something in the chat, for example "Make a snake game in one HTML file", then open **Preview** to play it. Each reply
    says where it ran: `⚡ Ran on this phone (Gemini Nano)` or `☁ Ran in the cloud`.
-4. **⋮ → Models → Hybrid AI** has the routing modes, Gemini Nano's status, "Your hybrid usage" and the in-app benchmark.
-5. Things to try: turn on airplane mode and ask again (Nano still answers); turn on **Private** (nothing leaves the phone); ask
+4. **To run Python or Node, set up Linux once.** Tap ▶ Run and choose **Set up Linux** (or ⋮ → Tools & Linux). Android asks to install
+   the small PocketIDE Linux add-on (about 1 MB); then choose **Install the basics (Python, Node, Git)**, about 150 MB and a few
+   minutes on Wi-Fi. The Python bug-fix result and the demo's Python scene need this. Web pages, chat and offline answers do not.
+5. **⋮ → Models → Hybrid AI** has the routing modes, Gemini Nano's status, "Your hybrid usage" and the in-app benchmark.
+6. Things to try: turn on airplane mode and ask again (Nano still answers); turn on **Private** (nothing leaves the phone); ask
    for research ("research meal-planning apps on GitHub"): Nano says it is passing the request to the cloud, and why.
 
 ## How it works
