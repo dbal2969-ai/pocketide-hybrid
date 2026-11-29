@@ -1685,7 +1685,7 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Evidence:** the owner's screen recording of the Tools screen on 2026-11-28 (Alpine 3.24.2 installed, "Install the basics" and
   "Install all (35, 2.7 GB)").
 
-### HASH · 2026-11-28 22:25 · Fast is the built-in cloud tier; slow-reply buttons go when the reply arrives; 1.5.223
+### 7a402db · 2026-11-28 22:25 · Fast is the built-in cloud tier; slow-reply buttons go when the reply arrives; 1.5.223
 - **Why:** the owner's clean-install test of 1.5.222 on a Galaxy S24+ (2026-11-28, chat export `make-a-snake-game…-2026-11-28.txt`).
   (1) On the built-in tier, Auto, each cloud step on Balanced (`gemini-3.8-flash`, medium thinking) took about 170 s (171.9 s and
   169.5 s, with no quota or busy note), and "Make a snake game in one HTML file" was not finished after 10 minutes. The same
