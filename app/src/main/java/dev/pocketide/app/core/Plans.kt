@@ -39,7 +39,8 @@ object Plans {
             "or run commands: the app refuses them. Then reply with no tool calls, in exactly this format:\n" +
             "PLAN: <one-line title>\n1. <first step>\n2. <next step>\n...\n" +
             "Use 2 to 8 steps. Each step is one concrete change that can be done and checked on its own, and names the real files it changes " +
-            "(for example \"In src/game.js, add a Player class with move() and draw()\"). After the list you may add one or two sentences on what you found " +
+            "(for example \"In src/game.js, add a Player class with move() and draw()\"). If the request asks to download, import or use a file or site from the web, " +
+            "one step must say so, with the full https address and the path the file is saved to (web_download saves a file from the web into the project). After the list you may add one or two sentences on what you found " +
             "and any risk.\n\nRequest: $task"
 
     private val STEP = Regex("""^\s*(?:[-*]\s*)?(?:step\s*)?(\d{1,2})[.):]\s+(.+?)\s*$""", RegexOption.IGNORE_CASE)
@@ -91,7 +92,7 @@ object Plans {
         sb.append("Plan: ").append(plan.title).append('\n').append(plan.checklist()).append("\n\n")
         sb.append("Now do step ").append(index + 1).append(" only: ").append(plan.steps[index]).append('\n')
         sb.append("Make the changes this step needs, and nothing from later steps. ")
-        sb.append("If the step cannot be done, say why in one sentence. End with one line that starts with \"Step done:\" summarising what changed.")
+        sb.append("If the step cannot be done, say why in one sentence. If it needs a file or site from the web that you cannot get, say so: never write stand-in data and call it the real thing. End with one line that starts with \"Step done:\" summarising what changed.")
         return sb.toString()
     }
 }

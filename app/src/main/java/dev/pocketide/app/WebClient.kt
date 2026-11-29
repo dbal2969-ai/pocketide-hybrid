@@ -58,6 +58,35 @@ object WebClient {
         throw RuntimeException("Too many redirects.")
     }
 
+    /**
+     * 1.5.227: one file of any type from a public https address, handed to [save] as a stream. Same address rules and redirect
+     * checks as [get]. Returns the final address; throws with a readable message.
+     */
+    fun download(start: String, save: (java.io.InputStream) -> Boolean): String {
+        var url = start
+        for (hop in 0..5) {
+            if (WebResearch.blockedHost(WebResearch.hostOf(url)) || !url.startsWith("https://")) throw RuntimeException("That address is not allowed (only public https sites can be read).")
+            if (!publicAddress(WebResearch.hostOf(url))) throw RuntimeException("That address is not allowed (it points at this phone or a private network).")
+            val c = URL(url).openConnection() as HttpURLConnection
+            try {
+                c.instanceFollowRedirects = false
+                c.connectTimeout = 15000; c.readTimeout = 30000
+                c.setRequestProperty("User-Agent", UA)
+                val code = c.responseCode
+                if (code in 300..399) {
+                    val loc = c.getHeaderField("Location") ?: throw RuntimeException("The site redirected without saying where.")
+                    url = URL(URL(url), loc).toString()
+                    continue
+                }
+                if (code !in 200..299) throw RuntimeException("The site answered HTTP $code" + (if (code == 404) " (there is no file at that address)." else "."))
+                val ok = c.inputStream.use { save(it) }
+                if (!ok) throw RuntimeException("The file could not be saved (it may be larger than the limit).")
+                return url
+            } finally { c.disconnect() }
+        }
+        throw RuntimeException("Too many redirects.")
+    }
+
     /** Text for the model: the page's readable text, or the raw text for json/plain. */
     fun fetch(rawUrl: String): String {
         val url = WebResearch.normalizeUrl(rawUrl) ?: return "That is not a usable web address. Give a full public address such as https://example.com/page."

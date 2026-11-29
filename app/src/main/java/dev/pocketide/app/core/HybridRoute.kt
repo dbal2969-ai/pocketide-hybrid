@@ -5,10 +5,10 @@ package dev.pocketide.app.core
  * and Nano replies that only say it cannot do the task. Both go to the cloud in the on-phone-first mode.
  */
 object HybridRoute {
-    private val WEB = Regex("""(?i)\b(research|look\s+up|search\s+(the\s+)?(web|internet|online)|google\s+it|browse|on\s+github|from\s+github|latest|news|current\s+(versions?|prices?)|up[- ]to[- ]date)\b""")
-    private val URL = Regex("""(?i)https?://|\bgithub\.com\b""")
+    private val WEB = Regex("""(?i)\b(research|look\s+up|search\s+(the\s+)?(web|internet|online)|google\s+it|browse|on\s+github|from\s+github|latest|news|current\s+(versions?|prices?)|up[- ]to[- ]date|download|(?:find|get|fetch|grab|import)\b[^\n]{0,60}\b(?:online|from\s+the\s+(?:web|internet)))\b""")
+    private val URL = Regex("""(?i)https?://|\bgithub\.com\b|\b[a-z0-9-]+\.github\.io\b|\bwww\.[a-z0-9-]+\.[a-z]{2,}""")
     /** Asking for a page itself: open, read, fetch or summarise a link. */
-    private val USE_URL = Regex("""(?i)\b(open|read|fetch|visit|go\s+to|look\s+at|summari[sz]e|check\s+out|download|clone|what('s|\s+is)\s+(on|at))\b[^\n]{0,80}(https?://|github\.com)""")
+    private val USE_URL = Regex("""(?i)\b(open|read|fetch|visit|go\s+to|look\s+at|summari[sz]e|check\s+out|download|clone|import|load(?:ing)?|(?:files?|assets?|images?|sprites?|data|code|styl\w+)\s+from|what('s|\s+is)\s+(on|at))\b[^\n]{0,80}(https?://|github\.com|\b[a-z0-9-]+\.github\.io\b|\bwww\.)""")
 
     /**
      * The person's own words in [request]: its first paragraph, at most 400 characters. 1.5.204 (Python run 1126-2032): every task

@@ -111,6 +111,7 @@ class MainActivity : Activity() {
         chat.currentFile = { editor.path }
         chat.flush = { editor.save() }
         chat.onNeedSettings = { settingsDialog() }
+        chat.onSetUpLinux = { openTools(setUp = true) }
         chat.onShowChat = { select(3) }
         chat.onHelp = { id -> showHelp(id) }
         // v0.4 W2: chat hooks (captureScreen is set to preview.capture() once the Preview tab provides it)

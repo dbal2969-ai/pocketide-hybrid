@@ -70,7 +70,7 @@ object ChatHome {
      * 1.5.210: a request to make something (a game, app, page, script…). In the chat with no project it can only be talked about, so
      * the owner's "Make a snake game in one HTML file…" ended "Not done (read-only): write index.html"; it is offered as a project.
      */
-    fun isBuildRequest(text: String): Boolean = Regex("""(?is)^\s*(?:please\s+|can you\s+|could you\s+)?(?:make|build|create|write|code|generate)\b.{0,120}?\b(?:game|app|website|web ?page|page|html|site|script|program|tool|calculator|clock|timer|tracker|to-?do|dashboard|bot|extension|project)s?\b""").containsMatchIn(text)
+    fun isBuildRequest(text: String): Boolean = Regex("""(?is)^\s*(?:please\s+|can you\s+|could you\s+)?(?:make|build|create|write|code|generate)\b.{0,120}?\b(?:game|app|website|web ?page|page|html|site|script|program|tool|calculator|clock|timer|tracker|to-?do|dashboard|bot|extension|project|clone|remake|rpg|mmo|mmorpg|simulator|emulator|engine|world|server|api|library|editor|player|viewer|prototype|demo|quiz|puzzle|platformer|shooter)s?\b""").containsMatchIn(text)
 
     /**
      * 1.5.226: the project of [projects] that [text] names in full ("add a dark mode to my snake game" names "Snake game"), the

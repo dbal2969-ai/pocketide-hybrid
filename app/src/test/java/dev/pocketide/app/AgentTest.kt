@@ -199,7 +199,7 @@ object AgentSelfTest {
         ok(docProps.containsKey("position") && docProps.containsKey("cell") && MiniJson.obj(docProps["index"])!!["type"] == "integer" && MiniJson.obj(docProps["bold"])!!["type"] == "boolean", "doc_edit parameters, with typed numbers and booleans")
         eq(MiniJson.list(Tools.anthropicTools(true))!!.size, 23, "anthropic tools with documents")
         Tools.webEnabled = true
-        eq(MiniJson.list(Tools.anthropicTools(false))!!.size, 23, "web tools add two")
+        eq(MiniJson.list(Tools.anthropicTools(false))!!.size, 24, "web tools add three (1.5.227: web_download)")
         ok(Tools.NAMES.contains("web_search") && Tools.NAMES.contains("web_fetch"), "web tool names")
         eq(Tools.label(ToolCall("1", "doc_edit", "{\"path\":\"a.docx\",\"action\":\"add_heading\"}")), "Add heading in a.docx", "doc_edit chip label")
         val dact = AgentActions.find("ACTION: doc report.docx add_heading text=\"Test one\" position=top\nACTION: doc a.csv outline")

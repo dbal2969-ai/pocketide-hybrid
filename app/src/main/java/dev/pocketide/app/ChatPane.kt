@@ -61,6 +61,8 @@ class ChatPane(
     var flush: () -> Unit = {}
     var onFilesChanged: (Collection<String>) -> Unit = {}
     var onNeedSettings: () -> Unit = {}
+    /** 1.5.227: opens Linux setup (add-on, Linux, Python/Node/Git). */
+    var onSetUpLinux: () -> Unit = {}
     /** Shows the AI tab (1.5.127: after "Build this", switching projects had moved the app to the Code tab). */
     var onShowChat: () -> Unit = {}
     /** Opens Help & FAQ at an entry (see HelpContent.forError). */
@@ -4216,6 +4218,7 @@ class ChatPane(
                     scope = { settings.folderScope },
                     readOnly = { reviewOnly || settings.askOnly || Projects.isChat(ctx) || dev.pocketide.app.core.AgentProfiles.readOnly(settings.profile) },
                     linuxRunning = { terminal.linuxActive },
+                    setUpLinux = { onSetUpLinux() },
                     steerTake = { val x = steerText; steerText = null; steerCut = false
                         if (x != null) {
                             val waited = System.currentTimeMillis() - steerTypedAt

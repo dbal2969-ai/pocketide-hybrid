@@ -1741,6 +1741,33 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** `StarterProjectTest` gains the naming and change-request cases. 1,415 unit tests, 0 failures. Not yet run on a phone.
 - **Evidence:** the export's record: round 1 `write_file` refused as read-only, yet "Edited app/appkit/ui.css … tests/play.txt".
 
+### HASH · 2026-11-29 12:00 · Files from the web, an offer to set up Linux, and web steps kept off the phone; 1.5.227
+- **Why:** The owner's export of 2026-11-29 11:16 (project "Create an offline runescape clone based", 1.5.226). Asked to "find a
+  real osrs cache file online and use it" and to "use files from https://2003scape.github.io/", the assistant imported nothing:
+  (1) the agent had no tool that saves a file from the web (`web_fetch` returns text only), and Linux was not running, so no
+  `curl` or `git` either; (2) the plan reworded "find a file and use it" as "inspect options" and "integrate a data structure",
+  so no step said download; (3) the plan step named the site as "2003scape.github.io" with no `https://`, the routing rule did
+  not see a web address, and the step ran on Gemini Nano, which cannot reach the web; (4) the model wrote region data by hand
+  and labelled it "OSRS Cache Loaded". Also: the first message, typed in the chat with no project, was not offered as a project
+  ("clone" was not a word the rule knew), so its writes were refused as read-only; and when Nano tried `npm test` the person was
+  not told that Linux was missing. The owner asked for a line that says so and offers to install the tools.
+- **Change:** (1) New tool `web_download` (cloud model, on demand): saves one file of any type from a public https address to a
+  new path in the project, up to 50 MB, after the person allows the site (Allow / Deny card; same address rules and redirect
+  checks as `web_fetch`). Refused in read-only conversations; a failure tells the model to say so and not write a stand-in.
+  (2) When a command needs a program only Linux has and Linux is not running, the chat shows once per request "Linux is not set
+  up on this phone" with **Set up Linux** (opens the full setup) and **Not now**. (3) Routing: a request that says download, or
+  find/get/import something online, or names a `*.github.io` or `www.` site, goes to the cloud; "import", "loading" and
+  "files/assets from" before an address count as using it. (4) The planner is told to keep a download or import as a step with
+  the full address and the path; a step is told never to write stand-in data and call it real. (5) "Create … clone" and similar
+  (remake, RPG, simulator, engine, world, server, editor, prototype…) are offered as a project from the chat with no project.
+- **Files:** `NativeAgent.kt`, `WebClient.kt` (`download`), `core/Tools.kt`, `core/AppModes.kt`, `core/HybridRoute.kt`,
+  `core/Plans.kt`, `core/ChatHome.kt`, `ChatPane.kt`, `MainActivity.kt`, `app/build.gradle.kts`.
+- **Tests:** `StarterProjectTest.webAndBuildRequestsFromTheRunescapeRun` (the run's own messages; a plain fix and the snake
+  request still stay on the phone); `AgentTest` tool count 23 → 24. 1,416 unit tests, 0 failures. The download tool and the Linux
+  card have not been run on a phone.
+- **Evidence:** the export's record: two `web_search` calls, no `web_fetch`; "Gemini Nano asked for a tool that does not exist";
+  `run_command npm test` → "npm is not installed here"; `script.js` line 19 `location: 'Lumbridge (OSRS Cache Loaded)'`.
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.

@@ -61,6 +61,8 @@ class NativeAgent(
     private val readOnly: () -> Boolean = { false },
     /** False when Linux is not running, so commands that need it are answered at once (1.5.129). */
     private val linuxRunning: () -> Boolean = { true },
+    /** 1.5.227: opens Linux setup, offered once per request when a command needs a program only Linux has. */
+    private val setUpLinux: (() -> Unit)? = null,
     /** A message the person typed while the assistant works; taken once, before the next model call. */
     private val steerTake: () -> String? = { null },
     private val steerPending: () -> Boolean = { false },
@@ -740,7 +742,7 @@ class NativeAgent(
     private val timeLimitMinutes = Rounds.timeLimitMinutes(settings.maxRounds)
     /** A request to find things out: the app does not push the assistant to change files while it researches. */
     private val researchRequest = research
-    private val FILE_CHANGES = setOf("write_file", "delete_file", "edit_file", "edit_lines", "multi_edit", "apply_patch", "doc_edit")
+    private val FILE_CHANGES = setOf("write_file", "delete_file", "edit_file", "edit_lines", "multi_edit", "apply_patch", "doc_edit", "web_download")
     private val startedAt = System.currentTimeMillis()
     /** Time spent waiting for the person to answer a Run/Skip card; it is theirs, not the run's. */
     private var pausedMs = 0L
@@ -753,11 +755,13 @@ class NativeAgent(
     private fun runningMs(): Long = System.currentTimeMillis() - startedAt - pausedMs - (if (pausedAt > 0) System.currentTimeMillis() - pausedAt else 0)
     /** Round at which the model was told to wrap up (limit, time or no progress); -1 until then. */
     private var wrapAt = -1
-    private val mutating = setOf("game_assets", "write_file", "delete_file", "edit_file", "edit_lines", "multi_edit", "apply_patch", "run_command", "doc_edit", "remember", "replace_function", "python_fix")
+    private val mutating = setOf("game_assets", "write_file", "delete_file", "edit_file", "edit_lines", "multi_edit", "apply_patch", "run_command", "doc_edit", "remember", "replace_function", "python_fix", "web_download")
     /** game_cache changes the project only when it exports or packs. */
     private fun isMutating(c: ToolCall) = c.name in mutating || dev.pocketide.app.core.AddOns.changes(c.name, c.args())
     private var remembered = 0
     private val webSession = HashSet<String>()   // sites allowed for this request
+    private var linuxOffered = false
+    private val DOWNLOAD_LIMIT = 50L * 1024 * 1024
     private val readFiles = HashMap<String, Int>()   // path -> stamp of what the model was last shown
 
     fun run(system: String, history: List<Map<String, Any?>>) {
@@ -2904,7 +2908,23 @@ class NativeAgent(
                 dev.pocketide.app.core.ProjectGuard.archiveRefusal(cmd, request) { store.size(it) }?.let { reply(it, "$label (big archive)"); return }
                 if (dev.pocketide.app.core.ProjectGuard.readsEngine(cmd)) { reply(dev.pocketide.app.core.ProjectGuard.ENGINE_REFUSAL, "$label (engine)"); return }
                 dev.pocketide.app.core.FolderScope.commandViolation(scope(), cmd)?.let { reply(dev.pocketide.app.core.FolderScope.commandRefusal(scope(), it), "$label (outside the folder)"); return }
-                if (!linuxRunning()) dev.pocketide.app.core.NoLinuxCommand.program(cmd)?.let { reply(dev.pocketide.app.core.NoLinuxCommand.reply(it, look != null), "$label (no $it here)"); return }
+                if (!linuxRunning()) dev.pocketide.app.core.NoLinuxCommand.program(cmd)?.let {
+                    // 1.5.227 (owner): say that Linux is missing and offer to set it up, instead of only telling the model
+                    if (!linuxOffered && setUpLinux != null && !HybridBench.running) {
+                        linuxOffered = true
+                        val card = Ui.vertical(ctx)
+                        card.background = Ui.rounded(Ui.SURFACE2, 10, ctx, Ui.LINE)
+                        card.setPadding(Ui.dp(ctx, 12), Ui.dp(ctx, 10), Ui.dp(ctx, 12), Ui.dp(ctx, 10))
+                        card.addView(Ui.text(ctx, "Linux is not set up on this phone", 14f, Ui.TEXT))
+                        card.addView(Ui.text(ctx, "The assistant tried to run $it, which needs it. Install the tools now? Python, Node and Git are about 150 MB and take a few minutes on Wi-Fi.", 12f, Ui.MUTED))
+                        val row = Ui.horizontal(ctx)
+                        fun drop() { (card.parent as? android.view.ViewGroup)?.removeView(card) }
+                        row.addView(Ui.button(ctx, "Set up Linux", true) { drop(); setUpLinux.invoke() })
+                        row.addView(Ui.button(ctx, "Not now") { drop() })
+                        card.addView(row)
+                        box.addView(card); scrollDown()
+                    }
+                    reply(dev.pocketide.app.core.NoLinuxCommand.reply(it, look != null), "$label (no $it here)"); return }
                 val finished = { code: Int, out: String ->
                     // a command that tests or runs the project counts as a check; one that passed also confirms steps waiting for a check.
                     // 1.5.170: not `ls`, `cat` or `node --version` (Proof.isCheckCommand): those marked the work checked and ticked plan steps
@@ -3096,6 +3116,40 @@ class NativeAgent(
                 if (!dev.pocketide.app.core.LibDocs.validName(lib.name, lib.kind)) { reply("\"${g("name").take(80)}\" is not a package name. Give the name as npm or PyPI knows it, such as three or flask."); return }
                 val topic = g("topic")
                 McpClient.background { val r = libraryDocs(lib, topic); McpClient.onMain { reply(r) } }
+            }
+            "web_download" -> {
+                // 1.5.227: the owner asked for a file from the web and the agent had no way to save one (it wrote stand-in data instead)
+                val url = dev.pocketide.app.core.WebResearch.normalizeUrl(g("url"))
+                if (url == null) { reply("That is not a usable public web address. Give the file's full address such as https://example.com/sprites.png."); return }
+                val p = clean(g("path"))
+                if (!okPath(p)) { reply("Refused: '$p' is not a valid project path. Give the path to save the file to, such as assets/sprites.png."); return }
+                if (!dev.pocketide.app.core.FolderScope.allows(scope(), p)) { reply(dev.pocketide.app.core.FolderScope.refusal(scope(), p), "$label (outside the folder)"); return }
+                notOwned(p)?.let { reply(it, "$label (another part's file)"); return }
+                guarded(p)?.let { reply(it, "$label (protected)"); return }
+                if (store.exists(p)) { reply("Refused: $p already exists. Save the download to a new path."); return }
+                val host = dev.pocketide.app.core.WebResearch.hostOf(url).removePrefix("www.")
+                fun go() { McpClient.background {
+                    val err = try { WebClient.download(url) { ins -> store.writeStream(p, ins, DOWNLOAD_LIMIT) }; null } catch (e: Exception) { e.message ?: e.javaClass.simpleName }
+                    McpClient.onMain {
+                        if (err == null) { changed.add(p); sourceList.add(url); reply("Saved $p (${maxOf(1, store.size(p) / 1024)} KB) from $url. It is a file in the project now; use it from your code by that path.") }
+                        else reply("Could not download it: $err Nothing was saved. Tell the person; do not write a stand-in for the file.", "$label (failed)")
+                    }
+                } }
+                if (host in webSession) go()
+                else if (HybridBench.running) { webSession.add(host); trace("download from $host allowed for the benchmark run"); go() }
+                else {
+                    val card = Ui.vertical(ctx)
+                    card.background = Ui.rounded(Ui.SURFACE2, 10, ctx, Ui.LINE)
+                    card.setPadding(Ui.dp(ctx, 12), Ui.dp(ctx, 10), Ui.dp(ctx, 12), Ui.dp(ctx, 10))
+                    card.addView(Ui.text(ctx, "Let the assistant download a file from $host?", 14f, Ui.TEXT))
+                    card.addView(Ui.text(ctx, url.take(160) + "\nSaved as " + p, 12f, Ui.MUTED, true))
+                    val row = Ui.horizontal(ctx)
+                    fun drop() { (card.parent as? android.view.ViewGroup)?.removeView(card) }
+                    row.addView(Ui.button(ctx, "Allow", true) { drop(); webSession.add(host); go() })
+                    row.addView(Ui.button(ctx, "Deny") { drop(); reply("The user declined the download.", "$label (skipped)") })
+                    card.addView(row)
+                    box.addView(card); scrollDown()
+                }
             }
             "web_fetch" -> {
                 val url = dev.pocketide.app.core.WebResearch.normalizeUrl(g("url"))

@@ -97,7 +97,10 @@ object Tools {
         Def("web_search", "Search the web and get a list of results (title, address, snippet). Use it for facts, documentation or examples you are unsure of.",
             mapOf("query" to s("What to search for, in a few words")), listOf("query")),
         Def("web_fetch", "Read one web page or text file from a public https address and get its readable text. Use an address from web_search or one the person gave.",
-            mapOf("url" to s("Full public address, for example https://example.com/page")), listOf("url"))
+            mapOf("url" to s("Full public address, for example https://example.com/page")), listOf("url")),
+        Def("web_download", "Save one file from a public https address into the project, as it is (an image, sound, font, data file, library or archive, up to 50 MB). " +
+            "Use it when the person asks to download, import or use a file from the web. The path must be new. If it fails, tell the person; never write a stand-in.",
+            mapOf("url" to s("Full public address of the file, for example https://example.com/sprites.png"), "path" to s("Where to save it in the project, for example assets/sprites.png")), listOf("url", "path"))
     )
 
     private val ADVISOR_DEF = Def("advisor", Advisor.TOOL_DESC, emptyMap(), emptyList())
@@ -232,7 +235,7 @@ object Tools {
      * one `use_tool` entry that lists them in a line each; calling use_tool, or calling one of them directly, adds its full
      * definition for the rest of the run. Saves about half of the tool text on every round.
      */
-    private val BASE_ON_DEMAND = setOf("game_assets", "doc_outline", "doc_edit", "history", "project_audit", "web_search", "web_fetch", "look_at_images", "advisor", "library_docs", "http_request", "sql_query")
+    private val BASE_ON_DEMAND = setOf("game_assets", "doc_outline", "doc_edit", "history", "project_audit", "web_search", "web_fetch", "web_download", "look_at_images", "advisor", "library_docs", "http_request", "sql_query")
 
     /**
      * True while the request is about a game (the Game developer profile, a game request or a project with a game): the generic game
@@ -417,6 +420,7 @@ object Tools {
             "http_request" -> "Sent ${g("method").ifBlank { "GET" }.uppercase()} ${g("url").take(50)}"
             "web_search" -> WebResearch.label("web_search", g("query"), "")
             "web_fetch" -> WebResearch.label("web_fetch", "", g("url"))
+            "web_download" -> "Downloaded ${g("path").take(50)}"
             "app_help" -> "Looked up PocketIDE: ${g("query").take(40)}"
             AppSettingsTool.NAME -> if (g("action").trim().lowercase() == "propose") "Proposed a setting: ${g("key").take(40)}" else "Read the settings"
             else -> Mcp.label(c.name)

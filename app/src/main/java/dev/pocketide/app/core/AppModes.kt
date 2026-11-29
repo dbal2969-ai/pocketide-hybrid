@@ -11,7 +11,7 @@ package dev.pocketide.app.core
  */
 object AppModes {
     /** Tools that change files or run commands: refused in Ask mode and in read-only reviews. */
-    val CHANGES = setOf("write_file", "edit_file", "edit_lines", "multi_edit", "apply_patch", "run_command", "doc_edit", "game_assets", "remember")
+    val CHANGES = setOf("write_file", "edit_file", "edit_lines", "multi_edit", "apply_patch", "run_command", "doc_edit", "game_assets", "remember", "web_download")
 
     /** Every tool name the person might type, for spotting one in a message. */
     private val NAMES = CHANGES + setOf("look_at_preview", "look_at_images", "read_file", "search", "find_code", "repo_map", "list_files",
