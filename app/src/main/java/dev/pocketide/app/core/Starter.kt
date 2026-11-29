@@ -11,8 +11,9 @@ object Starter {
     )
 
     /**
-     * 1.5.224: the name of the project a sample is built in when the app is in the Chat home, which has no project. A sample tapped
-     * there was built inside the chat's hidden folder, where Code, Preview and Run cannot show it (owner's test, 2026-11-29).
+     * The name of the project a sample is built in. 1.5.224: a sample tapped in the Chat home, which has no project, was built
+     * inside the chat's hidden folder, where Code, Preview and Run cannot show it (owner's test, 2026-11-29). 1.5.225: every
+     * sample gets its own project, so a second sample no longer writes over the first.
      */
     fun projectFor(prompt: String): String = IDEAS.firstOrNull { it.prompt == prompt }?.title ?: ProjectNames.DEFAULT
 

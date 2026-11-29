@@ -251,11 +251,10 @@ class MainActivity : Activity() {
             homeView.used = { settings.usageJson.isNotBlank() }
             homeView.onConnect = { showHelp(dev.pocketide.app.core.HelpContent.KEYS) }
             homeView.onTry = { prompt ->
-                // 1.5.224: a sample builds files, so from the Chat home (no project) it gets a project of its own first
-                if (Projects.isChat(this)) {
-                    editor.save()
-                    Projects.switchTo(this, Projects.create(this, dev.pocketide.app.core.Starter.projectFor(prompt), dev.pocketide.app.core.Templates.EMPTY))
-                }
+                // 1.5.225: every sample gets a project of its own, named after it. Before, it was built in whatever was open: the
+                // Chat home (1.5.224 fixed that case) or the last project, where a second sample wrote over the first one's page.
+                editor.save()
+                Projects.switchTo(this, Projects.create(this, dev.pocketide.app.core.Starter.projectFor(prompt), dev.pocketide.app.core.Templates.EMPTY))
                 select(3); chat.ask(prompt)
             }
             homeView.onChat = { openChatHome() }

@@ -1714,6 +1714,16 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Evidence:** the owner's export and screenshots of 2026-11-29 05:53 to 05:57 ("Chat (no project)" with `app/index.html` and
   nine more new files).
 
+### HASH · 2026-11-29 08:30 · Every sample gets its own project; 1.5.225
+- **Why:** the owner's decision after testing 1.5.223 and 1.5.224: a sample should not be added to the last project. Tapping
+  "To-do app" inside a project that already held the snake game built the to-do app over it, in the same `index.html`.
+- **Change:** tapping a sample on the home screen always creates an empty project named after it ("Snake game", "To-do app",
+  "Personal page"; a repeat becomes "To-do app 2"), opens it and sends the request there. 1.5.224 did this only from the Chat
+  home. Requests typed into a project's own chat are unchanged.
+- **Files:** `MainActivity.kt`, `core/Starter.kt`, `app/build.gradle.kts`.
+- **Tests:** `StarterProjectTest` (from 1.5.224) covers the names. 1,414 unit tests, 0 failures. Not yet run on a phone.
+- **Evidence:** none beyond the owner's report.
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.
