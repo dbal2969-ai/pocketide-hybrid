@@ -1724,7 +1724,7 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** `StarterProjectTest` (from 1.5.224) covers the names. 1,414 unit tests, 0 failures. Not yet run on a phone.
 - **Evidence:** none beyond the owner's report.
 
-### HASH · 2026-11-29 10:10 · The chat with no project: no hidden files, and work can go to an existing project; 1.5.226
+### 013242d · 2026-11-29 10:10 · The chat with no project: no hidden files, and work can go to an existing project; 1.5.226
 - **Why:** (1) Reading the owner's export of 2026-11-29 05:53 again (`.chat.zip`): in the chat with no project the model's own
   `write_file` was refused, as designed, but ten files had already been written there. The app sets up a starter kit before the
   first reply when a request fits one, and that step did not ask whether the conversation may change files. The owner's rule:
