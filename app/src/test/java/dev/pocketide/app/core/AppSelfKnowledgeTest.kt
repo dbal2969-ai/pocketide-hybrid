@@ -134,4 +134,16 @@ class AppSelfKnowledgeTest {
         assertTrue(SmallLocal.forApp("Turn on word wrap in the editor") && !SmallLocal.forApp("Fix add in app.js"))
         assertTrue(AppModes.GUIDE.contains("app_help"))
     }
+
+    /** 1.5.230: the owner asked "What is pocketide?" and Gemini Nano was handed "nothing matches". */
+    @Test fun saysWhatPocketIdeIs() {
+        for (q in listOf("What is pocketide?", "what is PocketIDE", "Who made this app?", "Tell me about PocketIDE", "what are you?", "pocketide")) {
+            val a = AppHelp.answer(q, 4, 1400)
+            assertTrue(q, a.contains("coding IDE for Android phones") && a.contains("Gemini Nano") && a.contains("pocketide.app"))
+            assertTrue(q, !a.contains("Nothing in PocketIDE") && a.length <= 1500)
+        }
+        // a real feature question is still answered from its match, and nonsense still says it is not there
+        assertTrue(!AppHelp.answer("word wrap", 4, 1400).contains("About PocketIDE"))
+        assertTrue(AppHelp.answer("zzqx frobnicate").contains("Nothing in PocketIDE"))
+    }
 }

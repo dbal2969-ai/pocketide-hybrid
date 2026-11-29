@@ -136,12 +136,20 @@ object AppHelp {
         if (q.isEmpty()) return "Give a few words about what the person asked, for example \"word wrap\" or \"429 error\"."
         val (hits, missing) = search(q)
         val wantsOverview = Regex("""(?i)\b(what can|capabilit|features?\b|overview|able to|what does pocketide|what else)""").containsMatchIn(q)
+        // 1.5.230 (owner's screenshot, 12:19): "What is pocketide?" has no word that names a feature, so nothing matched and Nano said
+        // the help had no information on what PocketIDE is
+        val wantsAbout = IDENTITY.containsMatchIn(q) || (terms(q).isEmpty() && Regex("""(?i)pocket\s?ide|this app|the app""").containsMatchIn(q))
         val sb = StringBuilder()
+        if (wantsAbout) {
+            sb.append(ABOUT).append('\n')
+            if (hits.isEmpty()) return sb.append(overview().let { if (sb.length + it.length > room) it.take(maxOf(0, room - sb.length - 60)).trimEnd() + "…" else it })
+                .append("\nAnswer the person in a few sentences from this; do not invent features.").toString()
+        }
         if (wantsOverview) sb.append(overview()).append('\n')
         // 1.5.185 (in-app run 2, app05): with the right answer first and five weak matches after it, Nano said nothing matched; matches
         // far weaker than the best are left out, and the best is named as such
         val top = hits.take(max).let { h -> h.filter { it.score >= h.first().score * 0.5 } }
-        if (top.isEmpty() && !wantsOverview) {
+        if (top.isEmpty() && !wantsOverview && !wantsAbout) {
             sb.append("Nothing in PocketIDE's settings, menus, buttons or Help matches \"").append(q.take(80)).append("\". ")
             sb.append("Tell the person PocketIDE does not seem to have that; do not invent buttons, menus or steps.")
             return sb.toString()
@@ -163,6 +171,15 @@ object AppHelp {
         sb.append(FOOTER)
         return sb.toString()
     }
+
+    /** What PocketIDE is, for "what is PocketIDE?", "who made this app?" and the like. */
+    const val ABOUT = "About PocketIDE: PocketIDE is a coding IDE for Android phones. It has a code editor, a file manager, a live Preview for web pages, " +
+        "a terminal with an optional Linux environment (Python, Node, Git), GitHub sync, and an AI coding assistant that can chat, plan, " +
+        "and work as an agent that edits files, runs commands and checks its work. In this hybrid edition the assistant runs on Gemini Nano " +
+        "on the phone first (free, private, works offline) and passes what the phone cannot do to cloud Gemini through Firebase AI Logic; " +
+        "every reply says where it ran. No account or API key is needed. PocketIDE is free and open source (Apache License 2.0), made by an " +
+        "independent developer. Website: pocketide.app. Contact: help@pocketide.app."
+    private val IDENTITY = Regex("""(?i)\b(what('?s|\s+is|\s+are|\s+exactly\s+is)|who\s+(made|makes|built|created|wrote|develops?|owns)|tell\s+me\s+about|describe|explain|introduce)\b[^.?!\n]{0,24}\b(pocket\s?ide|this\s+app|the\s+app|you|yourself)\b\s*[?.!]*\s*$""")
 
     /** Characters of a Help entry shown per match, so four matches fit a small model's room. */
     private const val BODY = 420

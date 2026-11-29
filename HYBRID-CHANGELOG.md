@@ -1790,6 +1790,18 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Files:** `ChatPane.kt`, `app/build.gradle.kts`.
 - **Tests:** 1,416 unit tests, 0 failures (the change is in the chat screen, which the unit tests do not draw). Not yet run on a phone.
 
+### HASH · 2026-11-29 12:40 · The assistant can say what PocketIDE is; 1.5.230
+- **Why:** The owner's screenshot of 2026-11-29 12:19 (chat with no project, 1.5.229): asked "What is pocketide?", the app looked
+  up its own help and Gemini Nano replied "I was unable to find specific information about what PocketIDE is in its help
+  documentation." The lookup scores the words of a question that name a feature; "what", "is" and "pocketide" name none, so it
+  returned "Nothing in PocketIDE … matches" and Nano repeated that. The help had every feature but no line on the app itself.
+- **Change:** The lookup has a short description of PocketIDE (what it is, what is in it, how hybrid AI works, licence, website and
+  contact). A question about the app as a whole ("what is PocketIDE", "who made this app", "tell me about PocketIDE", "what are
+  you") gets it, followed by the list of the app's parts, within the small model's room.
+- **Files:** `core/AppHelp.kt`, `AppSelfKnowledgeTest.kt`, `app/build.gradle.kts`.
+- **Tests:** `AppSelfKnowledgeTest.saysWhatPocketIdeIs` (six phrasings; a feature question and a nonsense question answer as
+  before). 1,417 unit tests, 0 failures. Not yet run on a phone, so Nano's wording of the answer is unseen.
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.
