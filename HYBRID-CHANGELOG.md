@@ -1714,7 +1714,7 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Evidence:** the owner's export and screenshots of 2026-11-29 05:53 to 05:57 ("Chat (no project)" with `app/index.html` and
   nine more new files).
 
-### HASH · 2026-11-29 08:30 · Every sample gets its own project; 1.5.225
+### 4e19b83 · 2026-11-29 08:30 · Every sample gets its own project; 1.5.225
 - **Why:** the owner's decision after testing 1.5.223 and 1.5.224: a sample should not be added to the last project. Tapping
   "To-do app" inside a project that already held the snake game built the to-do app over it, in the same `index.html`.
 - **Change:** tapping a sample on the home screen always creates an empty project named after it ("Snake game", "To-do app",
