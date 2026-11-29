@@ -1664,6 +1664,16 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** none (no code changed).
 - **Evidence:** none.
 
+### HASH · 2026-11-28 19:50 · README: the Python results read as before and after (documents only)
+- **Why:** the results table listed "1 of 13" as a third row in the same style as the current results, so at a glance it read as
+  a score, not as where the Python fix path started.
+- **Change:** no change to the app (still 1.5.222) and no number changed. The table's Python rows are now "before the fix path:
+  1 of 13 (Nano alone)" then "with the fix path: 12 of 13 (Nano first, with the cloud's help)", with one sentence under it
+  saying what the fix path does. Both rows keep their own setup, since they are not the same one.
+- **Files:** `README.md`.
+- **Tests:** none (no code changed).
+- **Evidence:** runs 1126-1710 (1 of 13) and the hybrid run behind 12 of 13, as recorded in HACKATHON.md.
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.

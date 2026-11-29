@@ -33,8 +33,11 @@ tests and by hidden checks the model never sees.
 | Tasks | Where it ran | Result |
 | --- | --- | --- |
 | JavaScript coding tasks | Gemini Nano alone, on the phone | 114 of 132 (86%) |
-| Real bug fixes from the Python libraries `rich` and `requests` | Nano first, with the cloud's help | 12 of 13; Nano wrote 10 of the 13 fixes on the phone |
-| The same Python bugs | Nano alone, before the fix path was built | 1 of 13 |
+| Real bug fixes from the Python libraries `rich` and `requests`, **before** the fix path | Nano alone | 1 of 13 |
+| The same Python bugs, **with** the fix path | Nano first, with the cloud's help | **12 of 13**; Nano wrote 10 of the 13 fixes on the phone |
+
+The fix path took real Python bug fixes **from 1 of 13 to 12 of 13**: the app runs the failing test, Nano rewrites the function
+several times, and the first rewrite the test passes is kept.
 
 Runs, failures and the fix each one led to are in [HYBRID-CHANGELOG.md](HYBRID-CHANGELOG.md).
 
