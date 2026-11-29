@@ -1702,7 +1702,7 @@ the files after the run, `transcript.txt` and `check.txt`.
   itself. 1,413 unit tests, 0 failures. Not yet run on a phone.
 - **Evidence:** the chat export above; the owner's screenshots of the Balanced run (21:48 to 21:56) and of the leftover buttons (22:05).
 
-### HASH · 2026-11-29 06:10 · A sample tapped from the Chat home gets its own project; 1.5.224
+### c6d6585 · 2026-11-29 06:10 · A sample tapped from the Chat home gets its own project; 1.5.224
 - **Why:** the owner's test of 1.5.223 (2026-11-29, export `.chat.zip`): after "Just chat", back on the home screen, tapping the
   "To-do app" sample built the app (10 files) inside the chat that has no project. That chat's folder is hidden, and Code, Preview
   and Run all lead back to the home screen from it, so the finished app could not be opened or run. A sample tap sent the request
