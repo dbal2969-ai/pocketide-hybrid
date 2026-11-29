@@ -1664,7 +1664,7 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** none (no code changed).
 - **Evidence:** none.
 
-### HASH · 2026-11-28 19:50 · README: the Python results read as before and after (documents only)
+### e730779 · 2026-11-28 19:50 · README: the Python results read as before and after (documents only)
 - **Why:** the results table listed "1 of 13" as a third row in the same style as the current results, so at a glance it read as
   a score, not as where the Python fix path started.
 - **Change:** no change to the app (still 1.5.222) and no number changed. The table's Python rows are now "before the fix path:
