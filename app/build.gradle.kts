@@ -22,8 +22,8 @@ android {
         // The name on the home screen and in Android's installer; the app code is shared, so each edition sets its own (1.5.131).
         resValue("string", "app_name", "PocketIDE")
         targetSdk = 35
-        versionCode = 278
-        versionName = "1.5.230-hybrid"
+        versionCode = 279
+        versionName = "1.5.231-hybrid"
     }
 
     // A fixed debug key, so every build is signed the same way and a new APK
@@ -86,6 +86,17 @@ val copyLicenseAssets by tasks.registering(Copy::class) {
     from(rootProject.file("third_party/termux/PERMISSION.md")) { rename { "termux-terminal-PERMISSION.md" } }
     from(rootProject.file("third_party/jsch")) { rename { "jsch-" + it } }
     from(rootProject.file("engine/SOURCES.json")) { rename { "engine-SOURCES.json" } }
+    // 1.5.231: notices that were missing from the app's Licenses screen
+    from(rootProject.file("third_party/llama.cpp/LICENSES.txt")) { rename { "llama.cpp-LICENSES.txt" } }
+    from(rootProject.file("third_party/tree-sitter/LICENSES.txt")) { rename { "tree-sitter-LICENSES.txt" } }
+    from(rootProject.file("third_party/libraries/LIBRARIES.md")) { rename { "libraries-LIBRARIES.md" } }
+    from(rootProject.file("third_party/rich/LICENSE.txt")) { rename { "rich-LICENSE.txt" } }
+    from(rootProject.file("third_party/requests/LICENSE.txt")) { rename { "requests-LICENSE.txt" } }
+    from(rootProject.file("third_party/requests/NOTICE.txt")) { rename { "requests-NOTICE.txt" } }
+    from(rootProject.file("app/src/main/assets/codemirror/LICENSES.txt")) { rename { "codemirror-LICENSES.txt" } }
+    from(rootProject.file("app/src/main/assets/engine/THREE-LICENSE.txt")) { rename { "three.js-LICENSE.txt" } }
+    from(rootProject.file("app/src/main/assets/engine/PHASER-LICENSE.txt")) { rename { "phaser-LICENSE.txt" } }
+    from(rootProject.file("app/src/main/assets/check/ACORN-LICENSE.txt")) { rename { "acorn-LICENSE.txt" } }
     into(layout.buildDirectory.dir("generated/licenseAssets/licenses"))
 }
 tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(copyLicenseAssets) }

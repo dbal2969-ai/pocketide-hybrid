@@ -60,8 +60,33 @@ Alpine when the person installs them, under each package's own licence; nothing 
 
 - JSch 0.2.20 (mwiede/jsch, BSD-style; includes JZlib, BSD-style, and jBCrypt, ISC), bundled in the app since 1.5.112 for the remote machine over SSH. License texts: `third_party/jsch/`.
 
-Apart from JSch, the app bundles no third-party libraries. It uses only the Android framework. Tests use JUnit 4 (EPL-1.0), which is not shipped in the APK.
-Build tools (Gradle, Android Gradle Plugin, Kotlin) are used at build time only.
+- Firebase, Kotlin and their libraries, compiled into the app in this hybrid edition: the Firebase Android SDKs
+  (AI Logic, App Check, Remote Config, Authentication, Firestore, Crashlytics, Performance Monitoring), kotlinx coroutines and
+  serialization, Ktor, gRPC, OkHttp and Okio, AndroidX, Guava, Gson, Dagger and Protocol Buffers. Almost all are Apache-2.0
+  (text: `LICENSES/Apache-2.0.txt`); a few are BSD-3-Clause or MIT. The full list by licence, with those texts, is
+  `third_party/libraries/LIBRARIES.md`. Google Play services, the Play SDKs and ML Kit GenAI (which brings Gemini Nano through
+  AICore) come in with Firebase under Google's own SDK terms; they are not open source.
+
+- llama.cpp (MIT, Copyright (c) 2023-2026 The ggml authors), revision b1b770d9, built by `engine/build-llama.sh` into
+  `libllama_server.so` for the optional built-in local model engine (1.5.182). It carries nlohmann/json (MIT), cpp-httplib (MIT),
+  xxHash (BSD-2-Clause), public-domain parts (stb, miniaudio, subprocess.h, sha1) and Arm's KleidiAI (Apache-2.0). Licence texts:
+  `third_party/llama.cpp/LICENSES.txt`. No model is bundled.
+
+- tree-sitter (MIT, Copyright (c) 2014 Max Brunsfeld) and the tree-sitter grammars for Java, JavaScript, Kotlin and Python (MIT),
+  compiled from `app/src/main/cpp/` into `libpocketide_ts.so` for the syntax guard and code outline. Licence texts:
+  `third_party/tree-sitter/LICENSES.txt` (and beside each source folder).
+
+- Bundled as files in the app's assets, each with its licence beside it: CodeMirror 6 packages (MIT;
+  `app/src/main/assets/codemirror/LICENSES.txt`), three.js (MIT; `assets/engine/THREE-LICENSE.txt`), Phaser (MIT;
+  `assets/engine/PHASER-LICENSE.txt`) and Acorn (MIT; `assets/check/ACORN-LICENSE.txt`).
+
+- Benchmark tasks made from real projects (`bench/hybrid/python/`, and the same tasks as zip files in
+  `app/src/main/assets/bench/reliable/python/`): source and test files of **Rich** (Textualize/rich, MIT, Copyright (c) 2020
+  Will McGugan; `third_party/rich/LICENSE.txt`) and **Requests** (psf/requests, Apache-2.0, Copyright 2019 Kenneth Reitz;
+  `third_party/requests/LICENSE.txt` and `NOTICE.txt`). What was changed is described in `bench/hybrid/python/THIRD-PARTY.md`.
+
+Tests use JUnit 4 (EPL-1.0), which is not shipped in the APK. Build tools (Gradle, Android Gradle Plugin, Kotlin) are used at
+build time only.
 The shipped `app/debug.keystore` is a throwaway debug key so that updates install over each other. Do not publish an app signed with it.
 
 ## Studied, not copied

@@ -1802,6 +1802,26 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** `AppSelfKnowledgeTest.saysWhatPocketIdeIs` (six phrasings; a feature question and a nonsense question answer as
   before). 1,417 unit tests, 0 failures. Not yet run on a phone, so Nano's wording of the answer is unseen.
 
+### HASH · 2026-11-29 15:20 · Third-party licences: missing notices added; 1.5.231
+- **Why:** The owner asked whether all the open-source code the project uses is handled correctly. A check of the repository and
+  of the 1.5.230 APK found it was not, in four places: (1) `NOTICE.md` said the app "bundles no third-party libraries" apart from
+  JSch, which stopped being true when Firebase was added (190 libraries are on the runtime classpath); (2) the APK ships
+  `libllama_server.so` (llama.cpp, MIT) with only `engine-SOURCES.json` naming it and no licence text; (3) tree-sitter and four
+  grammars (MIT) are compiled into `libpocketide_ts.so`, with their licences in the source tree but not in the APK; (4) the Python
+  benchmark tasks hold source files of Rich (MIT) and Requests (Apache-2.0), in the repository and as zips in the APK, with no
+  licence file or attribution. Found in order: Termux, JSch, CodeMirror, three.js, Phaser and Acorn (licences beside them), and
+  the Linux add-on (its public repository has the source tarball and recipe for PRoot and talloc).
+- **Change:** Licence texts added under `third_party/` (fetched from each project's repository; llama.cpp's at the exact
+  revision built, with the licences of the parts compiled into its server): `rich/`, `requests/` (with its NOTICE), `llama.cpp/`,
+  `tree-sitter/`, and `libraries/LIBRARIES.md`, which lists every library on the runtime classpath by licence with the BSD and
+  MIT texts. `NOTICE.md` now names all of them and says which Google SDKs are not open source.
+  `bench/hybrid/python/THIRD-PARTY.md` says where the task code comes from and how it differs from upstream. The app's Licenses
+  screen (⋮ → Licenses) gains all of these, and the CodeMirror, three.js, Phaser and Acorn licences that were only beside their files.
+- **Files:** `NOTICE.md`, `third_party/**`, `bench/hybrid/python/THIRD-PARTY.md`, `app/build.gradle.kts`.
+- **Tests:** 1,417 unit tests, 0 failures. The built APK was listed to confirm the new files are under `assets/licenses/`.
+- **Not settled:** the library list's licences are assigned by library family from each project's published licence, not read
+  from every artifact; and the terms of Kaggle's task list (which fixes were chosen, and the problem statements) were not checked.
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.
