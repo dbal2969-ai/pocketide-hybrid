@@ -1768,6 +1768,19 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Evidence:** the export's record: two `web_search` calls, no `web_fetch`; "Gemini Nano asked for a tool that does not exist";
   `run_command npm test` → "npm is not installed here"; `script.js` line 19 `location: 'Lumbridge (OSRS Cache Loaded)'`.
 
+### HASH · 2026-11-29 12:20 · Help & FAQ brought up to date for the hybrid edition; 1.5.228
+- **Why:** The owner asked whether the Help menu was up to date. It was not: Help & FAQ still opened with "AI provider keys",
+  had no entry on hybrid AI, Private mode, the cloud model choice or the chat with no project, and described the Linux setup of
+  the older edition ("Install Linux, about 4 MB") instead of the buttons the app now shows.
+- **Change:** A new first section, "Hybrid AI (Gemini Nano + cloud)": how a request is routed and what ⚡ and ☁ mean, Private
+  mode, choosing Fast / Balanced / Best / Auto, which phones have Gemini Nano, and what hybrid AI cannot do. Agent section: the
+  chat with no project (Build it / Add to a project… / Just talk about it) and web search, reading and downloads. Linux: the
+  setup steps as the app shows them (▶ Run → Set up Linux → Install the basics). Troubleshooting: slow or failing hybrid steps,
+  and "npm is not installed here". The assistant's own answers about the app read the same text, so they are updated too.
+- **Files:** `core/HelpContent.kt`, `FriendlyTest.kt`, `app/build.gradle.kts`.
+- **Tests:** help opens with the hybrid section; search finds the new entries; the Linux steps name "Install the basics".
+  1,416 unit tests, 0 failures. Not yet read on a phone.
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.

@@ -23,6 +23,7 @@ data class HelpSection(val id: String, val title: String, val intro: String, val
  * Free-tier limits change often; they are given as approximate figures checked in 2026.
  */
 object HelpContent {
+    const val HYBRID = "hybrid"
     const val KEYS = "keys"
     const val LOCAL = "local"
     const val GIT = "git"
@@ -50,6 +51,36 @@ object HelpContent {
     )
 
     val sections: List<HelpSection> = listOf(
+        // 1.5.228: the hybrid edition's own help; before, Help began with API keys, which hybrid AI does not need
+        HelpSection(HYBRID, "Hybrid AI (Gemini Nano + cloud)",
+            "Hybrid AI needs no account and no key. Gemini Nano answers on this phone first: free, private and offline. " +
+                "What the phone cannot do is passed to cloud Gemini through Firebase AI Logic, and every reply says where it ran.",
+            listOf(
+                HelpEntry("hybrid-how", "How does it decide between the phone and the cloud?",
+                    "Every chat, agent step and Quick assist goes to Gemini Nano first. A request goes to the cloud when it needs the web, " +
+                        "is too long for the phone, or Nano's steps fail. Nano says why in the chat when it passes a request on. " +
+                        "⚡ under a reply means it ran on this phone; ☁ means it ran in the cloud.",
+                    keywords = listOf("hybrid", "nano", "gemini", "cloud", "route", "phone", "on-device")),
+                HelpEntry("hybrid-private", "Keep everything on the phone (Private mode)",
+                    "With Private mode on, nothing is sent off the phone: Gemini Nano does all the work and the cloud is never asked. " +
+                        "Requests that need the web cannot be done in this mode. Airplane mode works the same way.",
+                    steps = listOf("Open ⋮ > Models (local AI) > Open hybrid AI.", "Tick \"Private: keep my code on this phone\"."),
+                    keywords = listOf("private", "privacy", "offline", "airplane", "nano")),
+                HelpEntry("hybrid-tier", "Choose the cloud model: Fast, Balanced, Best or Auto",
+                    "Fast (Gemini 3.5 Flash-Lite) is the quickest and the default. Balanced and Best are stronger and slower. " +
+                        "Auto starts on Balanced and moves up to Best when the work gets hard. For a large build, try Balanced or Best.",
+                    steps = listOf("Open ⋮ > Models (local AI) > Open hybrid AI.", "Scroll to Model settings.", "Pick one under Cloud model."),
+                    keywords = listOf("cloud", "model", "tier", "fast", "balanced", "best", "auto", "slow")),
+                HelpEntry("hybrid-phones", "Which phones have Gemini Nano?",
+                    "Phones with Android AICore, such as recent Pixel and Galaxy S phones. On any other phone hybrid AI uses the cloud model " +
+                        "for everything, and the app says so. The first use may wait while the phone downloads Nano.",
+                    keywords = listOf("nano", "aicore", "pixel", "galaxy", "supported", "not available")),
+                HelpEntry("hybrid-limits", "What hybrid AI cannot do",
+                    "It builds small and medium projects: a game in a page, a to-do app, a script, a bug fix. It cannot reproduce a very large " +
+                        "program from one sentence; break such work into parts and ask for one at a time. Gemini Nano cannot reach the web, " +
+                        "so web work always runs in the cloud.",
+                    keywords = listOf("limit", "big", "large", "cannot", "placeholder", "not finished"))
+            )),
         HelpSection(KEYS, "AI provider keys",
             "Each provider needs its own key. Most of these have a free tier with no credit card; OpenAI and Anthropic are paid. " +
                 "Make a key, then paste it in Settings under that provider. " +
@@ -198,6 +229,16 @@ object HelpContent {
                     "Yes. Before answering, the AI may read files, search, list folders and run commands. Commands ask first unless " +
                         "\"Run commands from the assistant without asking\" is on in Settings. Each step shows as a chip you can tap.",
                     keywords = listOf("run", "command", "terminal", "autorun")),
+                HelpEntry("agent-chat", "The chat with no project (Just chat)",
+                    "Just chat is for questions and ideas. It cannot change files and leaves none behind. Ask it to make something and it offers " +
+                        "\"Build this as a project?\": Build it makes a new project, Add to a project… lets you pick one of yours, and Just talk about it " +
+                        "only answers. Ask for a change and name one of your projects, and it offers to open that project and do it there.",
+                    keywords = listOf("chat", "no project", "just chat", "read-only", "build", "add to a project")),
+                HelpEntry("agent-web", "Can the AI use the web and download files?",
+                    "Yes, in the cloud. It can search the web, read a page, and save a file from a public https address into the project " +
+                        "(an image, a sound, a library, a data file; up to 50 MB). It asks you first for each site. Give the full address " +
+                        "when you have one. Files it downloads must be ones you are allowed to use.",
+                    keywords = listOf("web", "search", "download", "import", "url", "internet", "file from the web")),
                 HelpEntry("agent-context", "What does the AI see?",
                     "The open file and files named in your request, or every project file if \"Send all project files\" is on. " +
                         "Large projects use more of a provider's free allowance.",
@@ -207,9 +248,13 @@ object HelpContent {
             "PocketIDE can install a small Alpine Linux system inside the app, so real tools run on the phone. The GPL edition carries PRoot, which runs it; the MIT edition gets PRoot from the small PocketIDE Linux add-on, downloaded when you set Linux up.",
             listOf(
                 HelpEntry("linux-setup", "How do I set it up?",
-                    "Open ⋮ > Tools & Linux and tap Install Linux (about 4 MB download; in the MIT edition, tap Get the Linux add-on first). Then use the one-tap installs " +
-                        "for Python, Node.js, Git and more, or type apk add <name> (Alpine) or apt-get install <name> (Ubuntu) in the terminal.",
-                    keywords = listOf("linux", "alpine", "install", "apk", "python", "node")),
+                    "Python, Node and Git run inside Linux, so set it up once. Web pages, chat and offline answers do not need it. " +
+                        "If the assistant tries to run a program that needs Linux, the chat offers Set up Linux too. " +
+                        "For more tools use the one-tap installs, or type apk add <name> (Alpine) or apt-get install <name> (Ubuntu) in the terminal.",
+                    steps = listOf("Tap ▶ Run and choose Set up Linux, or open ⋮ > Tools & Linux.",
+                        "If Android asks, allow installing the small PocketIDE Linux add-on (about 1 MB).",
+                        "Tap Install the basics (Python, Node, Git): about 150 MB, a few minutes on Wi-Fi."),
+                    keywords = listOf("linux", "alpine", "install", "apk", "python", "node", "git", "npm", "set up", "not installed")),
                 HelpEntry("linux-pkg", "\"pkg: not found\"?",
                     "pkg is the Termux app's installer. Inside PocketIDE's Linux the installer is apk on the Alpine base and apt-get on the Ubuntu base, for example apk add python3.",
                     keywords = listOf("pkg", "not found", "apk"))
@@ -256,6 +301,15 @@ object HelpContent {
                     "Ollama or llama.cpp isn't running, or the address is wrong. Open ⋮ > Models to check and start Ollama. " +
                         "If it runs in Termux, make sure Termux is still open and ran termux-wake-lock.",
                     action = HelpAction.MODELS, keywords = listOf("could not reach", "connect", "refused", "127.0.0.1", "localhost", "timeout")),
+                HelpEntry("trouble-hybrid-slow", "Hybrid AI is slow or the cloud step fails",
+                    "On the phone, Gemini Nano slows down when the phone is hot or charging; let it cool. In the cloud, Balanced and Best think " +
+                        "longer than Fast: pick Fast under Open hybrid AI > Model settings > Cloud model. If the cloud cannot be reached, check the " +
+                        "connection; Nano keeps answering on the phone meanwhile.",
+                    keywords = listOf("slow", "waiting", "hybrid", "cloud", "nano", "retry", "keep waiting", "hot")),
+                HelpEntry("trouble-nolinux", "\"npm (or python, git) is not installed here\"",
+                    "Linux is not set up or not running. Tap Set up Linux on the card in the chat, or ▶ Run > Set up Linux, " +
+                        "then Install the basics (Python, Node, Git).",
+                    keywords = listOf("npm", "python", "git", "node", "not installed", "linux", "command not found")),
                 HelpEntry("trouble-crash", "The app closed by itself",
                     "Open PocketIDE again: it shows what went wrong with a Copy button. Paste that text wherever you're getting help.",
                     keywords = listOf("crash", "closed", "stopped")),

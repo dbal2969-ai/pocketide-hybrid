@@ -134,6 +134,10 @@ object FriendlySelfTest {
             "model advice reports measured outcomes and limits")
         eq(HelpContent.locate("trouble-429")?.first?.id, HelpContent.TROUBLE, "entry id locates its section")
         eq(HelpContent.locate("nope"), null, "unknown id")
+        eq(HelpContent.sections.first().id, HelpContent.HYBRID, "help opens with hybrid AI, which needs no key (1.5.228)")
+        ok(HelpContent.search("private").any { it.second.id == "hybrid-private" } && HelpContent.search("npm").any { it.second.id == "trouble-nolinux" } &&
+            HelpContent.search("download web").any { it.second.id == "agent-web" }, "search finds the hybrid, Linux and web help")
+        ok(HelpContent.locate("linux-setup")!!.second!!.steps.any { it.contains("Install the basics") }, "Linux setup names the button the app shows")
         eq(HelpContent.locate("files-save")?.first?.id, HelpContent.FILES, "files entry locates the files section")
         ok(HelpContent.search("download").any { it.second.id == "files-save" } && HelpContent.search("docx").any { it.second.id == "files-ai" }, "search finds the files help")
         ok(HelpContent.section(HelpContent.FILES)!!.entries.all { it.steps.isNotEmpty() }, "every files entry has steps")
