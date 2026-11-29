@@ -1741,7 +1741,7 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** `StarterProjectTest` gains the naming and change-request cases. 1,415 unit tests, 0 failures. Not yet run on a phone.
 - **Evidence:** the export's record: round 1 `write_file` refused as read-only, yet "Edited app/appkit/ui.css … tests/play.txt".
 
-### HASH · 2026-11-29 12:00 · Files from the web, an offer to set up Linux, and web steps kept off the phone; 1.5.227
+### d851513 · 2026-11-29 12:00 · Files from the web, an offer to set up Linux, and web steps kept off the phone; 1.5.227
 - **Why:** The owner's export of 2026-11-29 11:16 (project "Create an offline runescape clone based", 1.5.226). Asked to "find a
   real osrs cache file online and use it" and to "use files from https://2003scape.github.io/", the assistant imported nothing:
   (1) the agent had no tool that saves a file from the web (`web_fetch` returns text only), and Linux was not running, so no
