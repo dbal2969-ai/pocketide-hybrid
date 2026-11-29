@@ -2809,8 +2809,12 @@ class ChatPane(
         if (p == null) {
             turn.body.text = AgentActions.strip(ReplyParser.preview(reply, emptySet(), null).text).ifEmpty { reply }
             val t = planTask
-            turn.box.addView(Ui.button(ctx, "Run the request without a plan", true) { beginExchange(t); send(Plans.noPlan(t), 0, null, recordAs = null) },
-                Ui.lp(Ui.WRAP, Ui.WRAP).also { it.topMargin = Ui.dp(ctx, 6) })
+            // 1.5.229 (owner's screenshot, 12:11): the button stayed after it was tapped, over a run that had already started
+            var noPlan: View? = null
+            noPlan = Ui.button(ctx, "Run the request without a plan", true) {
+                if (call == null) { (noPlan?.parent as? android.view.ViewGroup)?.removeView(noPlan); beginExchange(t); send(Plans.noPlan(t), 0, null, recordAs = null) }
+            }
+            turn.box.addView(noPlan, Ui.lp(Ui.WRAP, Ui.WRAP).also { it.topMargin = Ui.dp(ctx, 6) })
             endExchange(true)
             if (HybridBench.running) {   // no plan came back: the benchmark taps "Run the request without a plan", as the person would
                 dev.pocketide.app.core.ToolTrace.write(dev.pocketide.app.core.ToolTrace.event("benchmark: no plan came back; ran the request without one"))

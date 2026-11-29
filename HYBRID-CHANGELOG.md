@@ -1781,6 +1781,15 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** help opens with the hybrid section; search finds the new entries; the Linux steps name "Install the basics".
   1,416 unit tests, 0 failures. Not yet read on a phone.
 
+### HASH · 2026-11-29 12:25 · "Run the request without a plan" goes away once tapped; 1.5.229
+- **Why:** The owner's screenshot of 2026-11-29 12:11 (project "Snake game 2", Plan mode, 1.5.228): Gemini Nano answered the
+  planning step with code instead of a plan, the app offered "Run the request without a plan", and the button stayed on screen
+  after it was tapped while the run it started was already working ("Thinking (hybrid AI).. 2s"). A second tap would have
+  started the request again.
+- **Change:** The button removes itself when tapped, and does nothing while a request is running.
+- **Files:** `ChatPane.kt`, `app/build.gradle.kts`.
+- **Tests:** 1,416 unit tests, 0 failures (the change is in the chat screen, which the unit tests do not draw). Not yet run on a phone.
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.
