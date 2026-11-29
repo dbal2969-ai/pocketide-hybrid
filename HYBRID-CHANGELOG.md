@@ -1781,7 +1781,7 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** help opens with the hybrid section; search finds the new entries; the Linux steps name "Install the basics".
   1,416 unit tests, 0 failures. Not yet read on a phone.
 
-### HASH · 2026-11-29 12:25 · "Run the request without a plan" goes away once tapped; 1.5.229
+### f6ae5f4 · 2026-11-29 12:25 · "Run the request without a plan" goes away once tapped; 1.5.229
 - **Why:** The owner's screenshot of 2026-11-29 12:11 (project "Snake game 2", Plan mode, 1.5.228): Gemini Nano answered the
   planning step with code instead of a plan, the app offered "Run the request without a plan", and the button stayed on screen
   after it was tapped while the run it started was already working ("Thinking (hybrid AI).. 2s"). A second tap would have
