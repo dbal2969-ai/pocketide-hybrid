@@ -767,6 +767,9 @@ class NativeAgent(
         val pf = preflight
         if (pf == null || nested) { start(system, history); return }
         // a build request that fits a starter kit: set the kit up first, so the model starts from something that runs and passes its tests
+        // 1.5.226: not in a conversation that may not change files (the Chat home, Ask, a review). There the kit's ten files were
+        // written anyway, before the first reply, while every edit after it was refused (owner's test of 1.5.223, 2026-11-29).
+        if (pf.first == dev.pocketide.app.core.Design.KIT && readOnly()) { start(system, history); return }
         if (pf.first == dev.pocketide.app.core.Design.KIT) {
             val kind = pf.second; val dir = dev.pocketide.app.core.Design.folderFor(kind)
             note("Setting up the $kind starter kit first (it runs and has play tests); the assistant then shapes it to your request.", Ui.MUTED)

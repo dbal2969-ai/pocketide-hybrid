@@ -72,6 +72,24 @@ object ChatHome {
      */
     fun isBuildRequest(text: String): Boolean = Regex("""(?is)^\s*(?:please\s+|can you\s+|could you\s+)?(?:make|build|create|write|code|generate)\b.{0,120}?\b(?:game|app|website|web ?page|page|html|site|script|program|tool|calculator|clock|timer|tracker|to-?do|dashboard|bot|extension|project)s?\b""").containsMatchIn(text)
 
+    /**
+     * 1.5.226: the project of [projects] that [text] names in full ("add a dark mode to my snake game" names "Snake game"), the
+     * longest when several fit, or null. Stricter than [namesProject]: it decides where a change is offered, so a loose match on
+     * one shared word is not enough.
+     */
+    fun projectNamed(text: String, projects: List<String>): String? {
+        val t = text.lowercase().replace(Regex("[^a-z0-9]"), "")
+        return projects.filter { p -> val k = p.lowercase().replace(Regex("[^a-z0-9]"), ""); k.length >= 4 && t.contains(k) }
+            .maxByOrNull { it.length }
+    }
+
+    /**
+     * 1.5.226: a request to change something (as opposed to a question). In the chat with no project, one that names a project is
+     * offered there, with the person's say-so; before, the chat could only answer that it could not change files.
+     */
+    fun isChangeRequest(text: String): Boolean =
+        Regex("""(?is)^\s*(?:please\s+|can you\s+|could you\s+)?(?:add|change|fix|update|edit|improve|modify|put|remove|delete|rename|refactor|document|write|create|make|build|give|turn|replace|restyle|style)\b""").containsMatchIn(text)
+
     /** Typed for the person after "Build this", in the new project's chat: the conversation above is the request. */
     const val BUILD_REQUEST = "Build what we discussed above."
 

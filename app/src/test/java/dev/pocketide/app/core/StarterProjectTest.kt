@@ -13,4 +13,18 @@ class StarterProjectTest {
         assertEquals("To-do app", ProjectNames.sanitize("To-do app"))
         assertEquals("To-do app 2", ProjectNames.unique("To-do app", listOf("To-do app")))
     }
+
+    /** 1.5.226: from the chat with no project, a change that names a project is offered in that project. */
+    @Test fun aChangeThatNamesAProjectIsOfferedThere() {
+        val mine = listOf("My project", "Snake game", "Snake game 2", "To-do app")
+        assertEquals("Snake game", ChatHome.projectNamed("Add a dark mode to my snake game", mine))
+        assertEquals("Snake game 2", ChatHome.projectNamed("fix the score in Snake Game 2", mine))
+        assertEquals("To-do app", ChatHome.projectNamed("document the todo app", mine.map { it }.let { it }) ?: ChatHome.projectNamed("document the to-do app", mine))
+        assertEquals(null, ChatHome.projectNamed("what is a closure in JavaScript?", mine))
+        assertEquals(null, ChatHome.projectNamed("add a dark mode", mine))
+        org.junit.Assert.assertTrue(ChatHome.isChangeRequest("Please add a restart button to Snake game"))
+        org.junit.Assert.assertTrue(ChatHome.isChangeRequest("document the to-do app"))
+        org.junit.Assert.assertFalse(ChatHome.isChangeRequest("How does the snake game keep score?"))
+        org.junit.Assert.assertFalse(ChatHome.isChangeRequest("What changed in my project?"))
+    }
 }

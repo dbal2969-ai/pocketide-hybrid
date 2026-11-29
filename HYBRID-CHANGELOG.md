@@ -1724,6 +1724,23 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** `StarterProjectTest` (from 1.5.224) covers the names. 1,414 unit tests, 0 failures. Not yet run on a phone.
 - **Evidence:** none beyond the owner's report.
 
+### HASH · 2026-11-29 10:10 · The chat with no project: no hidden files, and work can go to an existing project; 1.5.226
+- **Why:** (1) Reading the owner's export of 2026-11-29 05:53 again (`.chat.zip`): in the chat with no project the model's own
+  `write_file` was refused, as designed, but ten files had already been written there. The app sets up a starter kit before the
+  first reply when a request fits one, and that step did not ask whether the conversation may change files. The owner's rule:
+  files hidden in a chat should not exist. (2) The owner also asked that the chat be able to add to an existing project when
+  asked, with their say-so. From that chat a request to make something was offered only as a new project, and a change that named
+  a project got the answer that nothing could be changed.
+- **Change:** (1) The starter kit is skipped in a conversation that may not change files (the chat with no project, Ask mode, a
+  review); the model then answers in its reply. (2) "Build this as a project?" has a third choice, "Add to a project…", which
+  lists the person's projects and sends the request to the one they pick. (3) A request to change something that names one of
+  their projects ("add a dark mode to my snake game") asks "Do this in Snake game?": "Open it and do it" opens that project and
+  sends the request there in a new chat, in Agent mode; "Just talk about it" answers in the chat. Nothing is written without one
+  of those taps.
+- **Files:** `NativeAgent.kt`, `ChatPane.kt`, `core/ChatHome.kt` (`projectNamed`, `isChangeRequest`), `app/build.gradle.kts`.
+- **Tests:** `StarterProjectTest` gains the naming and change-request cases. 1,415 unit tests, 0 failures. Not yet run on a phone.
+- **Evidence:** the export's record: round 1 `write_file` refused as read-only, yet "Edited app/appkit/ui.css … tests/play.txt".
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.

@@ -569,6 +569,9 @@ class ChatPane(
         if (pendingImages.isEmpty() && pendingFiles.isEmpty() && dev.pocketide.app.core.StatusQuestion.matches(t)) { input.setText(""); showStatusReply(t); return }
         if (pendingImages.isEmpty() && pendingFiles.isEmpty() && dev.pocketide.app.core.ExportRequest.matches(t)) { input.setText(""); showExportHint(t); return }
         if (!talkOnly && Projects.isChat(ctx) && dev.pocketide.app.core.ChatHome.isBuildRequest(t)) { offerBuild(t); return }
+        if (!talkOnly && Projects.isChat(ctx) && pendingImages.isEmpty() && pendingFiles.isEmpty() && dev.pocketide.app.core.ChatHome.isChangeRequest(t)) {
+            dev.pocketide.app.core.ChatHome.projectNamed(t, Projects.list(ctx))?.let { offerWork(t, it); return }
+        }
         talkOnly = false
         exchangeDone = null; settings.override = null; reviewOnly = false
         escalation.newRequest()   // 1.5.126: a carried-on run that ended off the tool-calling path must not block the next offer
@@ -2011,7 +2014,33 @@ class ChatPane(
                 buildRequest(name, t)
             }
             .setNegativeButton("Just talk about it") { _, _ -> talkOnly = true; submit() }
+            .also { d ->
+                // 1.5.226: or in a project the person already has, which they pick
+                val mine = Projects.list(ctx)
+                if (mine.isNotEmpty()) d.setNeutralButton("Add to a project…") { _, _ ->
+                    android.app.AlertDialog.Builder(ctx).setTitle("Add it to which project?")
+                        .setItems(mine.toTypedArray()) { _, i -> input.setText(""); workIn(mine[i], t) }
+                        .setNegativeButton("Cancel", null).show()
+                }
+            }
             .show()
+    }
+
+    /** 1.5.226: a change asked for in the chat with no project that names one of the person's projects: done there, if they say so. */
+    private fun offerWork(t: String, project: String) {
+        android.app.AlertDialog.Builder(ctx).setTitle("Do this in $project?")
+            .setMessage("This chat has no project, so here the assistant can only talk. $project is one of your projects: PocketIDE can open it and make the change there.")
+            .setPositiveButton("Open it and do it") { _, _ -> input.setText(""); workIn(project, t) }
+            .setNegativeButton("Just talk about it") { _, _ -> talkOnly = true; submit() }
+            .show()
+    }
+
+    /** Opens the existing [project] and sends [request] there in a new chat, in Agent mode. Nothing is created. */
+    private fun workIn(project: String, request: String) {
+        modeBeforeBuild = Triple(project, settings.mode, settings.agent)
+        settings.mode = "agent"; settings.agent = true
+        if (!Projects.switchTo(ctx, project)) { toast("That project is no longer there."); return }
+        post { onShowChat(); newChat(); ask(request) }
     }
 
     /** A new project named [name] that builds [request] at once, in Agent mode (the chat's own Build this uses Plan mode). */
