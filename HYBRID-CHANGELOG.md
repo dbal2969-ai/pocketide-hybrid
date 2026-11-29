@@ -1768,7 +1768,7 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Evidence:** the export's record: two `web_search` calls, no `web_fetch`; "Gemini Nano asked for a tool that does not exist";
   `run_command npm test` → "npm is not installed here"; `script.js` line 19 `location: 'Lumbridge (OSRS Cache Loaded)'`.
 
-### HASH · 2026-11-29 12:20 · Help & FAQ brought up to date for the hybrid edition; 1.5.228
+### 022ab55 · 2026-11-29 12:20 · Help & FAQ brought up to date for the hybrid edition; 1.5.228
 - **Why:** The owner asked whether the Help menu was up to date. It was not: Help & FAQ still opened with "AI provider keys",
   had no entry on hybrid AI, Private mode, the cloud model choice or the chat with no project, and described the Linux setup of
   the older edition ("Install Linux, about 4 MB") instead of the buttons the app now shows.
