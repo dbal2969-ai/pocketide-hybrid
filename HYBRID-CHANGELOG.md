@@ -1802,7 +1802,7 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Tests:** `AppSelfKnowledgeTest.saysWhatPocketIdeIs` (six phrasings; a feature question and a nonsense question answer as
   before). 1,417 unit tests, 0 failures. Not yet run on a phone, so Nano's wording of the answer is unseen.
 
-### HASH · 2026-11-29 15:20 · Third-party licences: missing notices added; 1.5.231
+### 0bf498c · 2026-11-29 15:20 · Third-party licences: missing notices added; 1.5.231
 - **Why:** The owner asked whether all the open-source code the project uses is handled correctly. A check of the repository and
   of the 1.5.230 APK found it was not, in four places: (1) `NOTICE.md` said the app "bundles no third-party libraries" apart from
   JSch, which stopped being true when Firebase was added (190 libraries are on the runtime classpath); (2) the APK ships
