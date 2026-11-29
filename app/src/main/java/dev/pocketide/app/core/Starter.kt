@@ -10,6 +10,12 @@ object Starter {
         Idea("Personal page", "Build a one-page personal website with a header, an about section, three project cards and a contact form, styled for phones.")
     )
 
+    /**
+     * 1.5.224: the name of the project a sample is built in when the app is in the Chat home, which has no project. A sample tapped
+     * there was built inside the chat's hidden folder, where Code, Preview and Run cannot show it (owner's test, 2026-11-29).
+     */
+    fun projectFor(prompt: String): String = IDEAS.firstOrNull { it.prompt == prompt }?.title ?: ProjectNames.DEFAULT
+
     class Step(val text: String, val done: Boolean)
 
     /**

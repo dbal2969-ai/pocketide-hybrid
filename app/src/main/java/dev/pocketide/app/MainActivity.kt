@@ -250,7 +250,14 @@ class MainActivity : Activity() {
             homeView.hybrid = { settings.provider == "hybrid" }
             homeView.used = { settings.usageJson.isNotBlank() }
             homeView.onConnect = { showHelp(dev.pocketide.app.core.HelpContent.KEYS) }
-            homeView.onTry = { prompt -> select(3); chat.ask(prompt) }
+            homeView.onTry = { prompt ->
+                // 1.5.224: a sample builds files, so from the Chat home (no project) it gets a project of its own first
+                if (Projects.isChat(this)) {
+                    editor.save()
+                    Projects.switchTo(this, Projects.create(this, dev.pocketide.app.core.Starter.projectFor(prompt), dev.pocketide.app.core.Templates.EMPTY))
+                }
+                select(3); chat.ask(prompt)
+            }
             homeView.onChat = { openChatHome() }
             homeView.onSearchChats = { ChatSearchScreen.show(this) { p, id -> openChatIn(p, id) } }
             homeView.visibility = View.GONE
