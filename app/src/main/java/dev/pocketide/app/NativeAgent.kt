@@ -953,7 +953,7 @@ class NativeAgent(
         setCall(cur)
         val mine = cur
         if (mine != null && !nested && settings.slowOffer && !localNow) android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-            if (!over && !mine.cancelled && dev.pocketide.app.core.Speed.slow(dev.pocketide.app.core.Speed.SLOW_SECS.toLong(), signal, false)) offerSlow { slot ->
+            if (!over && !mine.cancelled && dev.pocketide.app.core.Speed.slow(dev.pocketide.app.core.Speed.SLOW_SECS.toLong(), signal, false)) offerSlow({ over || mine.cancelled }) { slot ->
                 if (!over && !mine.cancelled) { if (slot != null) runSlot = slot; restartCall = mine; mine.cancel() }
             }
         }, dev.pocketide.app.core.Speed.SLOW_SECS * 1000L)
@@ -1029,7 +1029,7 @@ class NativeAgent(
     }
 
     /** A reply has shown no sign of life for a minute: offer a retry, another provider or more waiting. */
-    private fun offerSlow(restart: (dev.pocketide.app.core.Workflow.Slot?) -> Unit) {
+    private fun offerSlow(ended: () -> Boolean, restart: (dev.pocketide.app.core.Workflow.Slot?) -> Unit) {
         val alt = altSlot()
         note("No answer yet after ${dev.pocketide.app.core.Speed.SLOW_SECS} s. The provider may be busy.", Ui.MUTED)
         val row = Ui.horizontal(ctx)
@@ -1038,6 +1038,11 @@ class NativeAgent(
         if (alt != null) row.addView(Ui.button(ctx, "Switch to " + alt.model.ifBlank { alt.provider }) { box.removeView(row); restart(alt) }, gap())
         row.addView(Ui.button(ctx, "Keep waiting") { box.removeView(row) }, gap())
         box.addView(row); scrollDown()
+        // 1.5.223 (owner's test of 1.5.222, 2026-11-28): the buttons stayed under a finished request, because nothing took them away
+        // when the reply did arrive. They go as soon as the call they were offered for has ended.
+        val h = android.os.Handler(android.os.Looper.getMainLooper())
+        fun watch() { if (row.parent == null) return; if (ended()) box.removeView(row) else h.postDelayed({ watch() }, 1000) }
+        h.postDelayed({ watch() }, 1000)
     }
     private var heldRound = -1
     private var heldAdvice = ""

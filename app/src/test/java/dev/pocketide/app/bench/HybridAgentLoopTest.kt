@@ -445,7 +445,9 @@ class HybridAgentLoopTest {
 
     /** 1.5.184: in Auto the cloud starts on Balanced and passes a request that proves hard to Best, and says so. */
     @Test fun aHardRequestMovesUpToTheStrongestCloudModelAndSaysWhy() {
-        RuntimeEnvironment.getApplication().getSharedPreferences("hybrid_ai", 0).edit().putString("mode", HybridAi.Mode.PREFER_IN_CLOUD.name).commit()
+        // 1.5.223: Fast is the built-in tier, so this test chooses Auto as a person would in Models › Hybrid AI
+        RuntimeEnvironment.getApplication().getSharedPreferences("hybrid_ai", 0).edit().putString("mode", HybridAi.Mode.PREFER_IN_CLOUD.name)
+            .putString("cloudTier", "auto").commit()
         val models = ArrayList<String>()
         val q = ArrayDeque(listOf(
             tools("edit_file", "path" to "app.js", "search" to "return a * b;", "replace" to "return a + b;"),

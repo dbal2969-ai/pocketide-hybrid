@@ -76,7 +76,7 @@ class RemoteTuningTest {
             // out of range or not a number: the built-in value
             Tuning.apply(mapOf(Tuning.Keys.NANO_TEMPERATURE to "9", Tuning.Keys.NANO_TOP_K to "x", Tuning.Keys.CLOUD_TIER to "turbo")::get)
             assertEquals(HybridSettings.DEFAULT_TEMPERATURE, Tuning.nanoTemperature); assertEquals(HybridSettings.DEFAULT_TOP_K, Tuning.nanoTopK)
-            assertEquals("auto", Tuning.cloudTier); assertTrue(Tuning.pythonSyntaxCheck && Tuning.repairBrokenJson)
+            assertEquals("fast", Tuning.cloudTier); assertTrue(Tuning.pythonSyntaxCheck && Tuning.repairBrokenJson)   // 1.5.223: Fast is the built-in tier
         } finally { Tuning.reset() }
         assertTrue(SmallLocal.isAction("""{"reason": "a "quoted" word", "tool": "read_file", "tool_args": {"path": "a.js"}}"""))
     }

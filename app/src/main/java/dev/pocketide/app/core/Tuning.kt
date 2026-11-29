@@ -7,13 +7,21 @@ package dev.pocketide.app.core
  * also in remoteconfig.template.json (RemoteTuningTest keeps the two in step). Pure logic.
  */
 object Tuning {
+    /** The cloud tier for people who have not picked one, when Remote Config says nothing. */
+    val DEFAULT_CLOUD_TIER = CloudTier.Choice.FAST.id
+
     // ---- defaults for people who have not saved their own (Models › Hybrid AI › settings) ----
     @Volatile var nanoTemperature = HybridSettings.DEFAULT_TEMPERATURE
     @Volatile var nanoTopK = HybridSettings.DEFAULT_TOP_K
     @Volatile var nanoMaxOutput = HybridSettings.DEFAULT_MAX_OUTPUT
     @Volatile var nanoFullModel = false
     /** The cloud tier for people who have not picked one: auto, fast, balanced or best. */
-    @Volatile var cloudTier = CloudTier.Choice.AUTO.id
+    /**
+     * 1.5.223: Fast is the built-in choice (it was Auto). In the owner's test of 1.5.222 on 2026-11-28 each cloud step on Auto's
+     * Balanced model (gemini-3.8-flash, medium thinking) took about 170 s and a snake game was not finished after 10 minutes; the
+     * same request on Fast (gemini-3.5-flash-lite) took about 1.2 s a step and finished, checked, in 3.5 minutes.
+     */
+    @Volatile var cloudTier = DEFAULT_CLOUD_TIER
 
     // ---- thresholds ----
     /** Failed tool calls in a row before Gemini Nano hands the rest of a request to the cloud. */
@@ -78,7 +86,7 @@ object Tuning {
     /** The built-in value of each key, as Remote Config's in-app defaults. */
     val DEFAULTS: Map<String, Any> = mapOf(
         Keys.NANO_TEMPERATURE to HybridSettings.DEFAULT_TEMPERATURE.toDouble(), Keys.NANO_TOP_K to HybridSettings.DEFAULT_TOP_K.toLong(),
-        Keys.NANO_MAX_OUTPUT to HybridSettings.DEFAULT_MAX_OUTPUT.toLong(), Keys.NANO_FULL_MODEL to false, Keys.CLOUD_TIER to CloudTier.Choice.AUTO.id,
+        Keys.NANO_MAX_OUTPUT to HybridSettings.DEFAULT_MAX_OUTPUT.toLong(), Keys.NANO_FULL_MODEL to false, Keys.CLOUD_TIER to DEFAULT_CLOUD_TIER,
         Keys.HANDOFF_FAILURES to 2L, Keys.QUOTA_WAITS to 2L, Keys.BUSY_WAIT_MS to 8_000L, Keys.CLOUD_OUT_MINUTES to 15L, Keys.NANO_RESHOWS to 2L,
         Keys.REPAIR_JSON to true, Keys.ASK_AGAIN to true, Keys.PY_SYNTAX to true, Keys.PAGE_WIRING to true,
         Keys.PY_FIX to true, Keys.PY_FIX_SAMPLES to 6L, Keys.PY_FIX_TEMPERATURE to 0.7,
@@ -95,7 +103,7 @@ object Tuning {
         nanoTopK = num(Keys.NANO_TOP_K)?.toInt()?.takeIf { it in HybridSettings.TOP_K_MIN..HybridSettings.TOP_K_MAX } ?: HybridSettings.DEFAULT_TOP_K
         nanoMaxOutput = num(Keys.NANO_MAX_OUTPUT)?.toInt()?.takeIf { it in HybridSettings.OUT_MIN..HybridSettings.OUT_MAX } ?: HybridSettings.DEFAULT_MAX_OUTPUT
         nanoFullModel = bool(Keys.NANO_FULL_MODEL) ?: false
-        cloudTier = str(Keys.CLOUD_TIER)?.trim()?.lowercase()?.takeIf { id -> CloudTier.Choice.values().any { it.id == id } } ?: CloudTier.Choice.AUTO.id
+        cloudTier = str(Keys.CLOUD_TIER)?.trim()?.lowercase()?.takeIf { id -> CloudTier.Choice.values().any { it.id == id } } ?: DEFAULT_CLOUD_TIER
         handoffAfterFailures = num(Keys.HANDOFF_FAILURES)?.toInt()?.takeIf { it in 1..10 } ?: 2
         quotaWaits = num(Keys.QUOTA_WAITS)?.toInt()?.takeIf { it in 0..10 } ?: 2
         busyWaitMs = num(Keys.BUSY_WAIT_MS)?.toLong()?.takeIf { it in 0..60_000 } ?: 8_000L

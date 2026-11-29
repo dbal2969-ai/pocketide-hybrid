@@ -1685,6 +1685,23 @@ the files after the run, `transcript.txt` and `check.txt`.
 - **Evidence:** the owner's screen recording of the Tools screen on 2026-11-28 (Alpine 3.24.2 installed, "Install the basics" and
   "Install all (35, 2.7 GB)").
 
+### HASH · 2026-11-28 22:25 · Fast is the built-in cloud tier; slow-reply buttons go when the reply arrives; 1.5.223
+- **Why:** the owner's clean-install test of 1.5.222 on a Galaxy S24+ (2026-11-28, chat export `make-a-snake-game…-2026-11-28.txt`).
+  (1) On the built-in tier, Auto, each cloud step on Balanced (`gemini-3.8-flash`, medium thinking) took about 170 s (171.9 s and
+  169.5 s, with no quota or busy note), and "Make a snake game in one HTML file" was not finished after 10 minutes. The same
+  request on Fast (`gemini-3.5-flash-lite`) took 1.0 to 5.9 s a step, twelve cloud steps in about 17 s, and ended "Done and
+  checked" in 3.5 minutes; the page was opened in a headless phone-sized browser afterwards and the game runs. (2) The "Retry now"
+  and "Keep waiting" buttons, offered when a reply shows no sign of life for 60 s, stayed on screen under the finished request.
+- **Change:** (1) `Tuning.DEFAULT_CLOUD_TIER` is Fast (was Auto), so a first run is fast even before Remote Config has been
+  fetched; `hybrid_cloud_tier_default` in `remoteconfig.template.json` is `fast` to match, and the owner set the same value in the
+  Firebase console. Auto, Balanced and Best are unchanged and can still be chosen under Models → Hybrid AI. On a fixed tier the
+  cloud does not move a hard request up to Best. (2) The slow-reply buttons are removed as soon as the call they were offered for
+  has ended (checked once a second), as they already were when tapped.
+- **Files:** `core/Tuning.kt`, `NativeAgent.kt`, `remoteconfig.template.json`, `HACKATHON.md`, `app/build.gradle.kts`.
+- **Tests:** `RemoteTuningTest` expects Fast as the built-in tier; `HybridAgentLoopTest`'s move-up-to-Best test now chooses Auto
+  itself. 1,413 unit tests, 0 failures. Not yet run on a phone.
+- **Evidence:** the chat export above; the owner's screenshots of the Balanced run (21:48 to 21:56) and of the leftover buttons (22:05).
+
 ## Outside the code
 
 Changes and decisions that are not in a commit, kept here so the record is complete.

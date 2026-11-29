@@ -101,7 +101,7 @@
     },
     "hybrid_cloud_tier_default": {
       "defaultValue": {
-        "value": "auto"
+        "value": "fast"
       },
       "description": "The cloud tier for people who have not picked one: auto, fast, balanced or best.",
       "valueType": "STRING"
