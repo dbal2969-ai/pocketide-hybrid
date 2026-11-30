@@ -8,7 +8,7 @@ Entry for the [#BuildHybridAI 2026 hackathon](https://firebasehybridaihackathon.
 
 ## Who it is for
 
-For many people learning to code, a phone is the only computer they have. AI coding help usually asks for three things they may
+For many people learning to code, a phone is the most convenient computer they have. AI coding help usually asks for three things they may
 not have: a subscription or an API key, a steady connection, and a willingness to send their code to a server. PocketIDE Hybrid
 asks for none of them.
 
